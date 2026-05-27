@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta • QualiFlow</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f1f5f9;
+      color:#0f172a;
+      padding-bottom:90px;
+    }
+
+    .header{
+      background:#0f172a;
+      color:white;
+      padding:24px 20px;
+      border-radius:0 0 30px 30px;
+    }
+
+    .header h1{
+      font-size:24px;
+      margin-bottom:5px;
+    }
+
+    .header p{
+      color:#cbd5e1;
+      font-size:14px;
+    }
+
+    .container{
+      padding:20px;
+    }
+
+    .search-box{
+      margin-bottom:20px;
+    }
+
+    .search-box input{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:18px;
+      background:white;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+      outline:none;
+    }
+
+    .record-list{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .record{
+      background:white;
+      padding:18px;
+      border-radius:22px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+                cursor:pointer;
+            transition:0.2s;
+
+            }
+
+    .record-top{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:10px;
+    }
+
+    .status{
+      background:#dcfce7;
+      color:#166534;
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:bold;
+    }
+
+    .record h3{
+      margin-bottom:8px;
+      font-size:18px;
+    }
+
+    .record p{
+      color:#64748b;
+      font-size:14px;
+      margin-bottom:5px;
+    }
+
+    .alert{
+      background:#fee2e2;
+      color:#991b1b;
+    }
+
+    .bottom-menu{
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      background:white;
+      border-top:1px solid #e2e8f0;
+      display:flex;
+      justify-content:space-around;
+      padding:14px 0;
+    }
+
+    .menu-item{
+      text-decoration:none;
+      color:#64748b;
+      font-size:12px;
+    }
+
+    .menu-item.active{
+      color:#0f172a;
+      font-weight:bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+    <div class="record" onclick="abrirRegistro()"></div>
+
+  <div class="header">
+    <h1>Consulta</h1>
+    <p>Pesquisar monitoramentos registrados</p>
+  </div>
+
+  <div class="container">
+
+    <div class="search-box">
+      <input type="text" placeholder="Pesquisar placa, carga ou região">
+    </div>
+
+    <div class="record-list" id="listaRegistros">
+
+<div class="record-list" id="listaRegistros">
+
+</div> 
+
+</div>
+
+
+  <div class="bottom-menu">
+
+    <a href="dashboard.html" class="menu-item">
+      Home
+    </a>
+
+    <a href="upload.html" class="menu-item">
+      Upload
+    </a>
+
+    <a href="consulta.html" class="menu-item active">
+      Consultar
+    </a>
+
+    <a href="perfil.html" class="menu-item">
+      Perfil
+    </a>
+
+  </div>
+
+  <script>
+
+  function abrirRegistro(){
+    window.location.href = "registro.html";
+  }
+
+</script>
+<script>
+
+  const lista = document.getElementById('listaRegistros');
+
+  const registros = JSON.parse(localStorage.getItem('planilhas')) || [];
+
+  registros.reverse();
+
+  registros.forEach((registro, index) => {
+
+    lista.innerHTML += `
+
+      <div class="record" onclick="abrirRegistro(${index})">
+
+        <div class="record-top">
+
+          <strong>${registro.nomeArquivo}</strong>
+
+          <span class="status">
+            Registrada
+          </span>
+
+        </div>
+
+        <h3>${registro.regiao}</h3>
+
+        <p>Turno: ${registro.turno}</p>
+        <p>Enviada às ${registro.horario}</p>
+        <p>${registro.data}</p>
+
+      </div>
+
+    `;
+
+  });
+
+  function abrirRegistro(index){
+
+    localStorage.setItem('registroSelecionado', index);
+
+    window.location.href = 'registro.html';
+
+  }
+
+</script>
+</body>
+</html>

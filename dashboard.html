@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QualiFlow Dashboard</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f1f5f9;
+      color:#0f172a;
+      padding-bottom:90px;
+    }
+
+    /* HEADER */
+
+    .header{
+      background:#0f172a;
+      color:white;
+      padding:24px 20px;
+      border-radius:0 0 30px 30px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .header h1{
+      font-size:26px;
+      margin-bottom:6px;
+    }
+
+    .header p{
+      color:#cbd5e1;
+      font-size:14px;
+    }
+
+    /* CONTAINER */
+
+    .container{
+      padding:20px;
+    }
+
+    /* CARDS */
+
+    .cards{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:20px;
+    }
+
+    .card{
+      background:white;
+      padding:18px;
+      border-radius:22px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .card h2{
+      font-size:28px;
+      margin-bottom:6px;
+    }
+
+    .card p{
+      color:#64748b;
+      font-size:14px;
+    }
+
+    /* SECTION */
+
+    .section-title{
+      margin-top:30px;
+      margin-bottom:16px;
+      font-size:18px;
+    }
+
+    /* ACTIVITY */
+
+    .activity{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .activity-item{
+      background:white;
+      padding:16px;
+      border-radius:18px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .activity-item h3{
+      font-size:16px;
+      margin-bottom:5px;
+    }
+
+    .activity-item p{
+      color:#64748b;
+      font-size:13px;
+    }
+
+    /* MENU */
+
+    .bottom-menu{
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      background:white;
+      border-top:1px solid #e2e8f0;
+      display:flex;
+      justify-content:space-around;
+      padding:14px 0;
+      box-shadow:0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+    .menu-item{
+      text-align:center;
+      color:#64748b;
+      font-size:12px;
+      text-decoration:none;
+    }
+
+    .menu-item.active{
+      color:#0f172a;
+      font-weight:bold;
+    }
+    .menu-item.active{
+  color:#0f172a;
+  font-weight:bold;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <a href="dashboard.html" class="menu-item active"></a>
+  <!-- HEADER -->
+
+  <div class="header">
+    <h1>QualiFlow</h1>
+    <p>Painel de Monitoramento da Qualidade</p>
+  </div>
+
+  <!-- CONTAINER -->
+
+  <div class="container">
+
+    <!-- CARDS -->
+
+    <div class="cards" id="cardsDashboard">
+
+    </div>
+
+    <!-- ACTIVITY -->
+
+    <h2 class="section-title">
+      Últimas Atividades
+    </h2>
+
+    <div class="activity" id="atividadeDashboard">
+
+
+  </div>
+
+  <!-- MENU -->
+
+  <div class="bottom-menu">
+
+  <a href="dashboard.html" class="menu-item active">
+    Home
+  </a>
+
+  <a href="upload.html" class="menu-item">
+    Upload
+  </a>
+
+  <a href="consulta.html" class="menu-item">
+    Consultar
+  </a>
+
+  <a href="perfil.html" class="menu-item">
+    Perfil
+  </a>
+
+</div>
+<script>
+
+  const registros = JSON.parse(localStorage.getItem('planilhas')) || [];
+
+  const cards = document.getElementById('cardsDashboard');
+
+  const atividade = document.getElementById('atividadeDashboard');
+
+  const totalPlanilhas = registros.length;
+
+const hoje = new Date().toISOString().split('T')[0];
+console.log(hoje);
+console.log(registros);
+
+  const monitoramentosHoje = registros.filter(registro =>
+    registro.data === hoje
+  ).length;
+
+const arquivosSalvos = totalPlanilhas;
+
+  const alertas = 0;
+
+  cards.innerHTML = `
+
+    <div class="card">
+      <h2>${totalPlanilhas}</h2>
+      <p>Planilhas Registradas</p>
+    </div>
+
+    <div class="card">
+      <h2>${monitoramentosHoje}</h2>
+      <p>Monitoramentos Hoje</p>
+    </div>
+
+    <div class="card">
+    <h2>${arquivosSalvos}</h2>
+<p>Arquivos Salvos</p>
+    </div>
+
+    <div class="card">
+      <h2>${alertas}</h2>
+      <p>Alertas Pendentes</p>
+    </div>
+
+  `;
+
+  registros
+    .slice()
+    .reverse()
+    .slice(0, 5)
+    .forEach(registro => {
+
+      atividade.innerHTML += `
+
+        <div class="activity-item">
+
+          <h3>${registro.nomeArquivo}</h3>
+
+          <p>
+            ${registro.regiao} •
+            ${registro.turno} •
+            ${registro.horario}
+          </p>
+
+        </div>
+
+      `;
+
+    });
+
+</script>
+</body>
+</html>
